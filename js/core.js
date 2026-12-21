@@ -10,7 +10,12 @@ if (typeof supabase === 'undefined') { showFatal('the sign-in library did not lo
 // Paste the LV1 Supabase project's URL and publishable (anon) key here once that project exists.
 const SUPABASE_URL = 'https://LV1-PROJECT-NOT-SET-UP-YET.supabase.co';
 const SUPABASE_KEY = 'LV1_KEY_NOT_SET_UP_YET';
-if (SUPABASE_URL.includes('NOT-SET-UP')) { document.body.innerHTML = '<div style="padding:2rem;font:16px system-ui,sans-serif;color:#fff;background:#111;min-height:100vh"><h1>LV1</h1><p>LV1 is set up, but not connected to its own database yet.</p></div>'; window.__stop = true; showFatal = () => {}; throw new Error('LV1 database not set up'); }
+if (SUPABASE_URL.includes('NOT-SET-UP')) {
+  window.__stop = true; showFatal = () => {};
+  const lv1Notice = () => { document.body.innerHTML = '<div style="padding:2rem;font:16px system-ui,sans-serif;color:#fff;background:#111;min-height:100vh"><h1>LV1</h1><p>LV1 is set up, but not connected to its own database yet.</p></div>'; };
+  if (document.body) lv1Notice(); else document.addEventListener('DOMContentLoaded', lv1Notice);
+  throw new Error('LV1 database not set up');
+}
 const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 // Supabase hands back at most 1,000 rows per request, whatever .limit() asks for. dbAll(() => query) fetches every row,
 // 1,000 at a time, and returns { data, error } like a normal query. Give it a function that builds the query (with an order).
